@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
   title: "Khash-Erdene — Software Engineer",
   description:
     "Software engineer and fullstack developer based in Ulaanbaatar, Mongolia. Building fast, thoughtful web experiences.",
-  version: "2.0",
+  version: "2.1",
 };
 
 /** Page sections, in scroll order. Drives the header nav and command menu. */

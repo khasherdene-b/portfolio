@@ -3,6 +3,16 @@
 /* Class-based dark mode for next-themes */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Project covers come alive while their card is hovered, focused, or (on
+   touch screens) scrolled into view — see features/projects. */
+@custom-variant play (
+  &:where(
+    .project-card:hover *,
+    .project-card:focus-within *,
+    .project-card[data-active] *
+  )
+);
+
 /* ── Light theme ─────────────────────────────────────────────── */
 :root {
   --background: #f6f8f6;
@@ -57,6 +67,32 @@
   --grain-opacity: 0.06;
   --aurora-1: rgba(16, 185, 129, 0.14);
   --aurora-2: rgba(13, 148, 136, 0.1);
+}
+
+/* ── Project cover palettes ──────────────────────────────────────
+   These depict other products, so they keep their own colours in both
+   site themes. */
+:root {
+  --lettery-night: #0f1330;
+  --lettery-night-2: #263c75;
+  --lettery-paper: #fbf6ea;
+  --lettery-ink: #1d2340;
+  --lettery-mandarin: #f28a1e;
+  --lettery-gold: #f0c46a;
+
+  --enff-bg: #101826;
+  --enff-bg-2: #1b2a44;
+  --enff-card: #f8fafc;
+  --enff-ink: #0f172a;
+  --enff-accent: #6366f1;
+  --enff-again: #ef4444;
+  --enff-hard: #f59e0b;
+  --enff-good: #22c55e;
+  --enff-easy: #38bdf8;
+
+  --term-bg: #0a0d0c;
+  --term-bar: #151b19;
+  --term-fg: #c8d3cc;
 }
 
 @theme inline {

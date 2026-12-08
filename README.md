@@ -1,6 +1,6 @@
 ![Portfolio preview](public/assets/og-image.png)
 
-# Khash-Erdene — Portfolio v2.0
+# Khash-Erdene — Portfolio v2.1
 
 ## Tech Stack
 
@@ -41,7 +41,8 @@ src/
 │   ├── hero/                 # HeroSection (server), Portrait, RotatingRole, HeroSocials,
 │   │                         # Magnetic, hero.data.ts (rotating phrases)
 │   ├── bento/                # BentoGrid (server), cards, bento-layout.data.ts
-│   ├── projects/             # ProjectsSection, ProjectRow, projects.data.ts
+│   ├── projects/             # ProjectsSection, ProjectCard (+ live covers/), ProjectRow,
+│   │                         # PlayOnView, projects.data.ts
 │   ├── command-menu/         # ⌘K palette (native <dialog>), useCommandItems
 │   ├── navigation/           # Header (sticky), Nav, SectionNav, Footer, useScrolled
 │   └── theme/                # ThemeProvider, ThemeSwitcher

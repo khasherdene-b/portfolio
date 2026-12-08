@@ -4,9 +4,9 @@
 
 ## Stack
 
-- **Next.js 16** (App Router, `reactCompiler: true`) — React 19, TypeScript 5
+- **Next.js 16** (App Router, `reactCompiler: true`) — React 19, TypeScript 7 (native `tsc`)
 - **Tailwind CSS 4** — design tokens via CSS vars in `globals.css`
-- **Framer Motion 12** — animations
+- **Framer Motion 15** — animations
 - **next-themes** — dark/light (`defaultTheme="dark"`)
 - **Biome** — linting + formatting (`pnpm lint` / `pnpm format`)
 - **Import alias** — `@/*` → `src/*`. Always use absolute imports.
@@ -16,7 +16,7 @@
 Features live in `src/features/<name>/`. Shared code lives in `src/shared/`.
 
 Rule: one feature uses it → inside that feature. Two+ features use it → `shared/`.
-e
+
 ```
 src/
 ├── app/                      # layout, page, providers (theme + MotionConfig), globals.css,
@@ -25,7 +25,8 @@ src/
 │   ├── hero/                 # HeroSection (server), Portrait, RotatingRole, HeroSocials,
 │   │                         # Magnetic, hero.data.ts (rotating phrases)
 │   ├── bento/                # BentoGrid (server), cards, bento-layout.data.ts
-│   ├── projects/             # ProjectsSection, ProjectRow, projects.data.ts
+│   ├── projects/             # ProjectsSection, ProjectCard (+ live covers/), ProjectRow,
+│   │                         # PlayOnView, projects.data.ts
 │   ├── command-menu/         # ⌘K palette (native <dialog>), useCommandItems
 │   ├── navigation/           # Header (sticky), Nav, SectionNav, Footer, useScrolled
 │   └── theme/                # ThemeProvider, ThemeSwitcher
@@ -50,6 +51,15 @@ src/
 ## Adding a Project
 
 Add one entry to `src/features/projects/data/projects.data.ts` (newest first).
+
+- Without `cover` it is listed under **Earlier** as a compact row.
+- To feature it as a card, give it a `cover` (and a short `hint`): build a
+  server component in `components/covers/<name>-cover.tsx`, register it in
+  `covers/index.tsx` and the `ProjectCover` type. Covers animate only through
+  the `play:` variant (card hovered, focused, or on touch screens scrolled into
+  view by `PlayOnView`), so they stay still until someone engages. Product
+  colours for covers live as `--lettery-*`, `--enff-*`, `--term-*` vars in
+  `globals.css`.
 
 ## Adding a Page Section
 
