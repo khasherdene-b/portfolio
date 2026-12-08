@@ -34,7 +34,7 @@ export const personalInfo: PersonalInfo = {
   coordinates: { lat: "47.92°N", lng: "106.92°E" },
   social: {
     github: "https://github.com/khasherdene-b",
-    linkedin: "https://www.linkedin.com/in/khasherdene.bo",
+    linkedin: "https://www.linkedin.com/in/khasherdene-bo",
     facebook: "https://www.facebook.com/khasherdene.bo",
     instagram: "https://instagram.com/khasherdene.bo",
   },

@@ -59,5 +59,5 @@ src/
 ## Links
 
 - **GitHub:** [@khasherdene-b](https://github.com/khasherdene-b)
-- **LinkedIn:** [in/khasherdene0](https://www.linkedin.com/in/khasherdene.bo)
+- **LinkedIn:** [in/khasherdene0](https://www.linkedin.com/in/khasherdene-bo)
 - **Instagram:** [@khasherdene28\_](https://instagram.com/khasherdene.bo)
