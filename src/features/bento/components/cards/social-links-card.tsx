@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import {
@@ -6,6 +7,7 @@ import {
   LinkedinIcon,
 } from "@/shared/components/icons";
 import { personalInfo } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 import { cn } from "@/shared/lib/utils";
 
 interface SocialTile {
@@ -48,6 +50,7 @@ const TILES: SocialTile[] = [
 ];
 
 export function SocialLinksCard() {
+  const { mn } = useLanguage();
   return (
     <ul className="flex h-full gap-2">
       {TILES.map(({ name, href, caption, icon: Icon, base, glow }) => (
@@ -71,7 +74,13 @@ export function SocialLinksCard() {
             />
             <Icon aria-hidden className="relative size-5" />
             <span className="relative -rotate-2 text-[11px] text-white/70 transition-colors group-hover:text-white">
-              {caption}
+              {mn
+                ? name === "LinkedIn"
+                  ? "Ажил"
+                  : name === "Instagram"
+                    ? "Зураг"
+                    : "Холбоо"
+                : caption}
             </span>
           </Link>
         </li>

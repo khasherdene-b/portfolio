@@ -4,10 +4,12 @@ import { ArrowUp } from "lucide-react";
 import type { ComponentProps } from "react";
 import { GithubIcon } from "@/shared/components/icons";
 import { personalInfo, siteConfig } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 import { cn } from "@/shared/lib/utils";
 import { useRotatingEmoji } from "../hooks/use-rotating-emoji";
 
 export function Footer({ className, ...props }: ComponentProps<"footer">) {
+  const { mn } = useLanguage();
   const { emoji, next } = useRotatingEmoji();
   const year = new Date().getFullYear();
 
@@ -25,7 +27,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             type="button"
             onClick={next}
             onMouseEnter={next}
-            aria-label="Shuffle emoji"
+            aria-label={mn ? "Эможи солих" : "Shuffle emoji"}
             className="rounded-sm transition-transform hover:scale-125"
           >
             <span aria-hidden>{emoji}</span>
@@ -63,7 +65,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
           href="#top"
           className="group flex items-center gap-1 transition-colors hover:text-primary"
         >
-          Back to top
+          {mn ? "Дээш буцах" : "Back to top"}
           <ArrowUp
             aria-hidden
             className="size-3 transition-transform group-hover:-translate-y-0.5"

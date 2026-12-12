@@ -1,6 +1,8 @@
+"use client";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/shared/components/ui/badge";
+import { useLanguage } from "@/shared/lib/language";
 import type { Project } from "../types";
 
 interface ProjectRowProps {
@@ -8,6 +10,7 @@ interface ProjectRowProps {
 }
 
 export function ProjectRow({ project }: Readonly<ProjectRowProps>) {
+  const { mn } = useLanguage();
   const { name, description, year, tags, repo, url } = project;
   const href = url ?? repo;
 
@@ -28,11 +31,14 @@ export function ProjectRow({ project }: Readonly<ProjectRowProps>) {
               className="rounded-sm transition-colors after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-primary"
             >
               {name}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only">
+                {" "}
+                {mn ? "(шинэ цонхонд нээгдэнэ)" : "(opens in a new tab)"}
+              </span>
             </Link>
           </h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            {description}
+            {mn ? project.descriptionMn : description}
           </p>
           <ul className="mt-2.5 flex flex-wrap gap-1.5">
             {tags.map((tag) => (
@@ -56,7 +62,7 @@ export function ProjectRow({ project }: Readonly<ProjectRowProps>) {
           rel="noopener noreferrer"
           className="relative z-10 -mt-2 mb-2 ml-20 inline-block font-mono text-[11px] text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline sm:ml-[5.25rem]"
         >
-          source ↗<span className="sr-only"> for {name}</span>
+          {mn ? "Эх код" : "Source"} ↗<span className="sr-only"> {name}</span>
         </Link>
       )}
     </li>

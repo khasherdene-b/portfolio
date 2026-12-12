@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import {
   type KeyboardEvent,
   type MouseEvent,
@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { useMounted } from "@/shared/hooks/use-mounted";
+import { useLanguage } from "@/shared/lib/language";
 import { filterCommands, useCommandItems } from "../hooks/use-command-items";
 import type { CommandItem } from "../types";
 import { CommandList, optionId } from "./command-list";
@@ -24,6 +25,7 @@ function isMacLike() {
  * for free.
  */
 export function CommandMenu() {
+  const { mn } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -108,13 +110,14 @@ export function CommandMenu() {
       <button
         type="button"
         onClick={open}
+        aria-label={mn ? "Хайх" : "Search"}
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
-        className="group flex h-9 items-center gap-2 rounded-lg border border-border bg-card/50 pl-2.5 pr-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+        className="group flex h-9 min-w-9 justify-center items-center gap-2 rounded-lg border border-border bg-card/50 px-2 sm:pl-2.5 sm:pr-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
       >
         <Search aria-hidden className="size-3.5" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+        <span className="hidden lg:inline">{mn ? "Хайх" : "Search"}</span>
+        <kbd className="hidden sm:inline rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
           {shortcut}
         </kbd>
       </button>
@@ -122,10 +125,10 @@ export function CommandMenu() {
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: Esc closes the dialog natively; this only handles backdrop clicks. */}
       <dialog
         ref={dialogRef}
-        aria-label="Command menu"
+        aria-label={mn ? "Хайлтын цэс" : "Command menu"}
         onClick={onDialogClick}
         onClose={() => setQuery("")}
-        className="command-dialog m-0 mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground shadow-2xl shadow-black/40 backdrop:bg-background/60 backdrop:backdrop-blur-sm"
+        className="command-dialog m-0 mx-auto mt-[5dvh] sm:mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground shadow-2xl shadow-black/40 backdrop:bg-background/60 backdrop:backdrop-blur-sm"
       >
         <div className="flex items-center gap-3 border-b border-border px-4 transition-colors focus-within:border-primary/50">
           <Search aria-hidden className="size-4 shrink-0 text-primary" />
@@ -133,24 +136,51 @@ export function CommandMenu() {
             ref={inputRef}
             type="text"
             role="combobox"
-            aria-expanded="true"
-            aria-controls={listId}
+            aria-label={
+              mn
+                ? "Төсөл, технологи, үйлдэл хайх"
+                : "Find projects, technologies or commands"
+            }
+            aria-expanded={results.length > 0}
+            aria-controls={results.length ? listId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={
               results.length ? optionId(listId, safeIndex) : undefined
             }
-            placeholder="Type a command or search…"
+            placeholder={
+              mn
+                ? "Төсөл, технологи, үйлдэл хайх…"
+                : "Find projects, technologies or commands…"
+            }
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
             onKeyDown={onInputKeyDown}
-            className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground focus-visible:outline-none"
+            className="h-12 w-full bg-transparent text-base sm:text-sm outline-none placeholder:text-muted-foreground focus-visible:outline-none"
           />
-          <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            esc
-          </kbd>
+          {query && (
+            <button
+              type="button"
+              className="flex min-h-10 shrink-0 items-center text-xs text-primary hover:underline"
+              onClick={() => {
+                setQuery("");
+                setActiveIndex(0);
+                inputRef.current?.focus();
+              }}
+            >
+              {mn ? "Арилгах" : "Clear"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={close}
+            aria-label={mn ? "Хаах" : "Close"}
+            className="grid size-10 shrink-0 place-items-center rounded-lg hover:bg-accent"
+          >
+            <X aria-hidden className="size-4" />
+          </button>
         </div>
 
         <CommandList
@@ -161,10 +191,10 @@ export function CommandMenu() {
           onRun={run}
         />
 
-        <div className="flex items-center gap-4 border-t border-border px-4 py-2 font-mono text-[10px] text-muted-foreground">
-          <span>↑↓ navigate</span>
-          <span>↵ select</span>
-          <span className="ml-auto">esc close</span>
+        <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2 font-mono text-[10px] text-muted-foreground">
+          <span>↑↓ {mn ? "шилжих" : "navigate"}</span>
+          <span>↵ {mn ? "сонгох" : "select"}</span>
+          <span className="ml-auto">esc {mn ? "хаах" : "close"}</span>
         </div>
       </dialog>
     </>

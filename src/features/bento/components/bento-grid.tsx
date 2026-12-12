@@ -1,5 +1,6 @@
 import { Reveal } from "@/shared/components/ui/reveal";
 import { SectionHeading } from "@/shared/components/ui/section-heading";
+import { Copy } from "@/shared/lib/language";
 import { cn } from "@/shared/lib/utils";
 import { BENTO_LAYOUT } from "../data/bento-layout.data";
 import type { BentoCell } from "../types";
@@ -52,7 +53,11 @@ export function BentoGrid() {
       id="overview"
       className="mt-16 scroll-mt-24"
     >
-      <SectionHeading id="overview-heading" index="01" title="Overview" />
+      <SectionHeading
+        id="overview-heading"
+        index="01"
+        title={<Copy en="Overview" mn="Миний тухай" />}
+      />
       <div className="space-y-3">
         {BENTO_LAYOUT.map((row, rowIndex) => (
           <Reveal

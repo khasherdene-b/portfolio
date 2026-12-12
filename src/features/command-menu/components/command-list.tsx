@@ -1,6 +1,7 @@
 "use client";
 
 import { CornerDownLeft } from "lucide-react";
+import { useLanguage } from "@/shared/lib/language";
 import { cn } from "@/shared/lib/utils";
 import type { CommandItem } from "../types";
 
@@ -22,10 +23,16 @@ export function CommandList({
   onHover,
   onRun,
 }: Readonly<CommandListProps>) {
+  const { mn } = useLanguage();
   if (items.length === 0) {
     return (
-      <p className="px-4 py-10 text-center text-sm text-muted-foreground">
-        No results. Try “work”, “linkedin” or “theme”.
+      <p
+        role="status"
+        className="px-4 py-10 text-center text-sm text-muted-foreground"
+      >
+        {mn
+          ? "Илэрц алга. Төслийн нэр эсвэл технологиор хайгаарай."
+          : "No results. Try a project name or technology."}
       </p>
     );
   }
@@ -34,8 +41,8 @@ export function CommandList({
     <div
       id={id}
       role="listbox"
-      aria-label="Commands"
-      className="max-h-[min(22rem,60vh)] overflow-y-auto overscroll-contain p-2"
+      aria-label={mn ? "Үйлдлүүд" : "Commands"}
+      className="max-h-[min(22rem,60dvh)] overflow-y-auto overscroll-contain p-2"
     >
       {items.map((item, index) => {
         const showGroup = index === 0 || items[index - 1]?.group !== item.group;
@@ -49,7 +56,14 @@ export function CommandList({
                 role="presentation"
                 className="px-2 pt-2.5 pb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80"
               >
-                {item.group}
+                {mn
+                  ? {
+                      Projects: "Төслүүд",
+                      Navigate: "Шилжих",
+                      Actions: "Үйлдэл",
+                      Connect: "Холбогдох",
+                    }[item.group]
+                  : item.group}
               </p>
             )}
             {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled on the combobox input via aria-activedescendant. */}
@@ -61,7 +75,7 @@ export function CommandList({
               onPointerMove={() => !active && onHover(index)}
               onClick={() => onRun(item)}
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
+                "flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
                 active
                   ? "bg-accent text-accent-foreground"
                   : "text-foreground/90",

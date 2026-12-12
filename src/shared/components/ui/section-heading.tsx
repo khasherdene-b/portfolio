@@ -4,7 +4,7 @@ import { cn } from "@/shared/lib/utils";
 interface SectionHeadingProps {
   id: string;
   index: string;
-  title: string;
+  title: ReactNode;
   action?: ReactNode;
   className?: string;
 }

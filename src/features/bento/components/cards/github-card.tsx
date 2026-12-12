@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GithubIcon } from "@/shared/components/icons";
 import { CardBase } from "@/shared/components/ui/card-base";
 import { personalInfo } from "@/shared/lib/config";
+import { Copy } from "@/shared/lib/language";
 
 export function GithubCard() {
   return (
@@ -32,7 +33,7 @@ export function GithubCard() {
             <GithubIcon className="size-6" />
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/80 backdrop-blur-sm">
               <Star className="size-2.5 fill-current" />
-              open source
+              <Copy en="open source" mn="Нээлттэй эх" />
             </span>
           </span>
           <ArrowUpRight className="size-4 text-white/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
@@ -43,7 +44,7 @@ export function GithubCard() {
             GitHub
           </span>
           <span className="block text-xs text-white/65">
-            My experiments &amp; projects
+            <Copy en="My experiments &amp; projects" mn="Туршилт, төслүүд" />
           </span>
         </span>
       </CardBase>

@@ -2,6 +2,7 @@
 
 import { ArrowUp, FolderGit2, LayoutGrid, SunMoon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { PROJECTS } from "@/features/projects/data/projects.data";
 import {
   FacebookIcon,
   GithubIcon,
@@ -10,6 +11,7 @@ import {
 } from "@/shared/components/icons";
 import { useMounted } from "@/shared/hooks/use-mounted";
 import { personalInfo, SECTIONS } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 import type { CommandItem } from "../types";
 
 const SECTION_ICONS: Record<string, CommandItem["icon"]> = {
@@ -29,6 +31,7 @@ function openExternal(url: string) {
 const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
 export function useCommandItems(): CommandItem[] {
+  const { mn } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   // The theme is only known on the client; keep SSR and first paint identical.
   const mounted = useMounted();
@@ -38,7 +41,7 @@ export function useCommandItems(): CommandItem[] {
   const navigate: CommandItem[] = [
     {
       id: "top",
-      label: "Back to top",
+      label: mn ? "Дээш буцах" : "Back to top",
       group: "Navigate",
       icon: ArrowUp,
       keywords: "home hero start",
@@ -49,7 +52,7 @@ export function useCommandItems(): CommandItem[] {
     },
     ...SECTIONS.map<CommandItem>(({ id, label }) => ({
       id: `section-${id}`,
-      label,
+      label: mn ? (id === "work" ? "Төслүүд" : "Миний тухай") : label,
       group: "Navigate",
       icon: SECTION_ICONS[id] ?? LayoutGrid,
       keywords: "section jump go",
@@ -76,7 +79,11 @@ export function useCommandItems(): CommandItem[] {
   const actions: CommandItem[] = [
     {
       id: "toggle-theme",
-      label: mounted ? `Switch to ${nextTheme} theme` : "Toggle theme",
+      label: mn
+        ? "Өнгөний горим солих"
+        : mounted
+          ? `Switch to ${nextTheme} theme`
+          : "Toggle theme",
       group: "Actions",
       icon: SunMoon,
       keywords: "theme dark light mode appearance",
@@ -85,7 +92,16 @@ export function useCommandItems(): CommandItem[] {
     },
   ];
 
-  return [...navigate, ...connect, ...actions];
+  const projects = PROJECTS.map<CommandItem>((p) => ({
+    id: `project-${p.slug}`,
+    label: p.name,
+    group: "Projects",
+    icon: FolderGit2,
+    keywords: [...p.tags, p.descriptionMn, p.description].join(" "),
+    hint: p.url ? "Web" : "GitHub",
+    perform: () => openExternal(p.url ?? p.repo),
+  }));
+  return [...navigate, ...connect, ...actions, ...projects];
 }
 
 /** Case-insensitive match where every query word must appear somewhere. */

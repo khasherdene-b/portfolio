@@ -5,6 +5,7 @@ import { Grain } from "@/shared/components/ui/grain";
 import { PageSpotlight } from "@/shared/components/ui/page-spotlight";
 import { ScrollProgress } from "@/shared/components/ui/scroll-progress";
 import { personalInfo, siteConfig } from "@/shared/lib/config";
+import { Copy } from "@/shared/lib/language";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -81,13 +82,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-background text-foreground">
-        <a
-          href="#main"
-          className="sr-only z-100 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Skip to content
-        </a>
         <Providers>
+          <a
+            href="#main"
+            className="sr-only z-100 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            <Copy en="Skip to content" mn="Үндсэн хэсэг рүү очих" />
+          </a>
           <ScrollProgress />
           <PageSpotlight />
           <Aurora />

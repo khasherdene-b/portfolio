@@ -5,8 +5,10 @@ import { Badge } from "@/shared/components/ui/badge";
 import { CardBase } from "@/shared/components/ui/card-base";
 import { useMongoliaTime } from "@/shared/hooks/use-mongolia-time";
 import { siteConfig } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 
 export function NowCard() {
+  const { mn } = useLanguage();
   const time = useMongoliaTime();
 
   return (
@@ -24,17 +26,17 @@ export function NowCard() {
       <div className="relative z-10 flex items-start justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            Now
+            {mn ? "Одоо" : "Now"}
           </p>
           <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-foreground">
             <Sparkles className="size-3.5 text-primary" />
-            Learner
+            {mn ? "Судалж буй технологи" : "Learning"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Late-night Playwright · Supabase · Drizzle
+            Playwright · Supabase · Drizzle
           </p>
           <p className="mt-2 text-xs text-muted-foreground/80">
-            Shipping{" "}
+            {mn ? "Хөгжүүлж буй сайт" : "Building"}{" "}
             <span className="font-medium text-foreground/80">
               portfolio v{siteConfig.version}
             </span>
@@ -55,7 +57,9 @@ export function NowCard() {
           >
             {time ?? "--:--:--"}
           </time>
-          <span className="text-muted-foreground/70">UB time</span>
+          <span className="text-muted-foreground/70">
+            {mn ? "УБ-ын цаг" : "UB time"}
+          </span>
         </p>
         <Badge variant="gold">v{siteConfig.version}</Badge>
       </div>

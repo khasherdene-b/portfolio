@@ -4,8 +4,12 @@ export type ProjectCover = "lettery" | "enff" | "agentic" | "bento";
 export interface Project {
   /** Stable key; matches the GitHub repo name. */
   slug: string;
+  category: "app" | "tool" | "practice";
   name: string;
   description: string;
+  descriptionMn: string;
+  detail?: { en: string; mn: string };
+  hintMn?: string;
   year: number;
   tags: string[];
   repo: string;

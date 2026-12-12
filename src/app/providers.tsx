@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/features/theme/components/provider";
+import { LanguageProvider } from "@/shared/lib/language";
 
 export function Providers({ children }: Readonly<{ children: ReactNode }>) {
   return (
@@ -13,7 +14,9 @@ export function Providers({ children }: Readonly<{ children: ReactNode }>) {
       disableTransitionOnChange
     >
       {/* Honour the OS "reduce motion" setting for every framer animation. */}
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <LanguageProvider>{children}</LanguageProvider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

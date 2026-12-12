@@ -1,17 +1,24 @@
+"use client";
 import { ArrowUpRight, Globe, MapPin } from "lucide-react";
 import Link from "next/link";
 import { CardBase } from "@/shared/components/ui/card-base";
 import { personalInfo } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 
 const MAPS_URL = "https://www.google.com/maps/place/Ulaanbaatar,+Mongolia/";
 
 export function LocationCard() {
+  const { mn } = useLanguage();
   return (
     <Link
       href={MAPS_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Based in ${personalInfo.location} — open in Google Maps`}
+      aria-label={
+        mn
+          ? "Улаанбаатарыг газрын зураг дээр харах"
+          : `Based in ${personalInfo.location} — open in Google Maps`
+      }
       className="block h-full rounded-2xl"
     >
       <CardBase className="group relative flex h-full min-h-40 w-full flex-col justify-between rounded-2xl">
@@ -36,7 +43,7 @@ export function LocationCard() {
         <div className="relative z-10 flex items-center justify-between px-4 pt-4">
           <span className="flex items-center gap-2 text-sm font-semibold">
             <MapPin className="size-4 text-primary" />
-            Based in
+            {mn ? "Байршил" : "Based in"}
           </span>
           <span className="font-mono text-[10px] text-muted-foreground">
             {personalInfo.coordinates.lat} · {personalInfo.coordinates.lng}
@@ -46,7 +53,7 @@ export function LocationCard() {
         <div className="relative z-10 flex items-center justify-between px-4 pb-4">
           <span className="flex items-center gap-2 text-sm font-medium">
             <Globe className="size-4 shrink-0 text-primary animate-float" />
-            {personalInfo.location}
+            {mn ? "Улаанбаатар, Монгол" : personalInfo.location}
           </span>
           <ArrowUpRight className="size-4 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
         </div>

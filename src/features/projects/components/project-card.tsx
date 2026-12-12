@@ -1,6 +1,8 @@
+"use client";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/shared/components/ui/badge";
+import { useLanguage } from "@/shared/lib/language";
 import type { Project } from "../types";
 import { Cover } from "./covers";
 import { PlayOnView } from "./play-on-view";
@@ -11,6 +13,7 @@ interface ProjectCardProps {
 
 /** A featured project: a live miniature of the product above its story. */
 export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
+  const { mn } = useLanguage();
   const { name, description, year, tags, repo, url, cover, hint } = project;
   const href = url ?? repo;
 
@@ -20,12 +23,12 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
         {cover && (
           <div
             aria-hidden
-            className="relative aspect-[16/10] overflow-hidden rounded-[0.8rem] border border-border/60 [container-type:inline-size]"
+            className="relative aspect-[16/10] max-h-72 overflow-hidden rounded-[0.8rem] border border-border/60 [container-type:inline-size]"
           >
             <Cover kind={cover} />
             {hint && (
-              <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/45 px-2 py-0.5 font-mono text-[10px] text-white/80 backdrop-blur-sm transition-opacity duration-300 play:opacity-0">
-                {hint}
+              <span className="pointer-events-none absolute bottom-2 left-2 [@media(hover:none)]:hidden rounded-full bg-black/45 px-2 py-0.5 font-mono text-[10px] text-white/80 backdrop-blur-sm transition-opacity duration-300 play:opacity-0">
+                {mn ? project.hintMn : hint}
               </span>
             )}
           </div>
@@ -42,7 +45,10 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
                 className="rounded-sm transition-colors after:absolute after:inset-0 after:rounded-[1.1rem] after:content-[''] group-hover:text-primary"
               >
                 {name}
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only">
+                  {" "}
+                  {mn ? "(шинэ цонхонд нээгдэнэ)" : "(opens in a new tab)"}
+                </span>
               </Link>
             </h3>
             <span className="flex items-center gap-2 pt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
@@ -54,7 +60,7 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
             </span>
           </div>
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground text-pretty">
-            {description}
+            {mn ? project.descriptionMn : description}
           </p>
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-3.5">
             {tags.map((tag) => (
@@ -63,6 +69,16 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
               </li>
             ))}
           </ul>
+          {project.detail && (
+            <details className="relative z-10 mt-4 border-t border-border/60 pt-1">
+              <summary className="cursor-pointer rounded-md py-3 text-sm font-medium text-primary hover:underline">
+                {mn ? "Хэрхэн ажилладаг вэ?" : "How it works"}
+              </summary>
+              <p className="pb-2 text-sm leading-6 text-muted-foreground">
+                {mn ? project.detail.mn : project.detail.en}
+              </p>
+            </details>
+          )}
           {url && (
             <Link
               href={repo}
@@ -70,7 +86,8 @@ export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
               rel="noopener noreferrer"
               className="relative z-10 mt-3 self-start font-mono text-[11px] text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
-              source ↗<span className="sr-only"> for {name}</span>
+              {mn ? "Эх код" : "Source"} ↗
+              <span className="sr-only"> {name}</span>
             </Link>
           )}
         </div>

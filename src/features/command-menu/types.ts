@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 
-export type CommandGroup = "Navigate" | "Connect" | "Actions";
+export type CommandGroup = "Navigate" | "Connect" | "Actions" | "Projects";
 
 export interface CommandItem {
   id: string;

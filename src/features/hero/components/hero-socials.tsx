@@ -8,6 +8,7 @@ import {
   LinkedinGlyph,
 } from "@/shared/components/icons";
 import { personalInfo } from "@/shared/lib/config";
+import { Copy } from "@/shared/lib/language";
 import { Magnetic } from "./magnetic-cta";
 
 const { linkedin, github, instagram, facebook } = personalInfo.social;
@@ -34,7 +35,7 @@ export function HeroSocials() {
           className={`${PILL} bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-[0_8px_30px_-8px] hover:shadow-primary/60`}
         >
           <LinkedinGlyph aria-hidden className="size-3.5" />
-          Connect on LinkedIn
+          <Copy en="Connect on LinkedIn" mn="LinkedIn-ээр холбогдох" />
           <ArrowUpRight
             aria-hidden
             className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -46,7 +47,7 @@ export function HeroSocials() {
         href="#work"
         className={`${PILL} border border-border bg-card/40 text-foreground backdrop-blur-sm hover:border-primary/40 hover:text-primary`}
       >
-        See my work
+        <Copy en="See my work" mn="Төслүүд үзэх" />
         <ArrowDown
           aria-hidden
           className="size-3.5 transition-transform group-hover:translate-y-0.5"

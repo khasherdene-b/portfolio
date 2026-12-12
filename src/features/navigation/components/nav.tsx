@@ -1,12 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { personalInfo } from "@/shared/lib/config";
+import { useLanguage } from "@/shared/lib/language";
 
 export function Nav() {
+  const { mn } = useLanguage();
   return (
     <Link
       href="/"
-      aria-label={`${personalInfo.name} — home`}
+      aria-label={`${personalInfo.name} — ${mn ? "Нүүр" : "Home"}`}
       className="group flex items-center gap-2.5 rounded-lg p-1 transition-opacity hover:opacity-90"
     >
       <span className="relative shrink-0">
@@ -28,7 +32,7 @@ export function Nav() {
           {personalInfo.name}
         </span>
         <span className="hidden text-[11px] text-muted-foreground min-[400px]:block">
-          I own a website. 👋
+          {mn ? "Веб хөгжүүлэгч" : "Web developer"}
         </span>
       </span>
     </Link>
